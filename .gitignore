@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+*.log
+
+# Local launchd/runtime artifacts
+launch-agents/
+.env
+.env.local
+
+# Editor
+.idea/
+.vscode/

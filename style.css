@@ -1,0 +1,205 @@
+:root {
+  color-scheme: dark;
+  --top-color: #0b1226;
+  --mid-color: #274062;
+  --bottom-color: #f0a56e;
+  --haze-color: rgba(255, 255, 255, 0.18);
+  --orb-color: rgba(255, 244, 214, 0.92);
+  --orb-size: 9rem;
+  --orb-x: 75%;
+  --orb-y: 20%;
+  --clock-opacity: 0.72;
+  --cloud-back-duration: 180s;
+  --cloud-front-duration: 130s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #05070d;
+  font-family: Inter, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  user-select: none;
+}
+
+.wallpaper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 120%, rgba(255, 255, 255, 0.12), transparent 32%),
+    linear-gradient(180deg, var(--top-color) 0%, var(--mid-color) 48%, var(--bottom-color) 100%);
+}
+
+.sky-gradient,
+.orb-layer,
+.clouds,
+.mist,
+#effectsCanvas,
+.clock-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-gradient {
+  background:
+    radial-gradient(circle at 50% 120%, rgba(255, 255, 255, 0.12), transparent 30%),
+    linear-gradient(180deg, var(--top-color) 0%, var(--mid-color) 50%, var(--bottom-color) 100%);
+  transition: background 1.4s linear;
+}
+
+.orb-layer {
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  left: var(--orb-x);
+  top: var(--orb-y);
+  width: var(--orb-size);
+  height: var(--orb-size);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.75) 20%, transparent 36%),
+    radial-gradient(circle, var(--orb-color) 0%, rgba(255, 244, 214, 0.35) 40%, rgba(255, 244, 214, 0) 72%);
+  filter: blur(1px);
+  transform: translate(-50%, -50%);
+  opacity: 0.95;
+  box-shadow:
+    0 0 60px rgba(255, 244, 214, 0.3),
+    0 0 140px rgba(255, 210, 140, 0.14);
+  transition:
+    left 1.4s linear,
+    top 1.4s linear,
+    width 1.4s linear,
+    height 1.4s linear,
+    opacity 1.4s linear,
+    box-shadow 1.4s linear,
+    background 1.4s linear;
+}
+
+.clouds {
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.clouds::before,
+.clouds::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% 0 -20%;
+  height: 54%;
+  background-repeat: repeat-x;
+  opacity: 0.45;
+  animation: drift linear infinite;
+  mix-blend-mode: screen;
+}
+
+.clouds-back::before,
+.clouds-back::after {
+  background-image:
+    radial-gradient(45% 32% at 20% 50%, rgba(255, 255, 255, 0.2), transparent 62%),
+    radial-gradient(38% 26% at 42% 58%, rgba(255, 255, 255, 0.16), transparent 65%),
+    radial-gradient(42% 30% at 68% 52%, rgba(255, 255, 255, 0.18), transparent 64%),
+    radial-gradient(30% 22% at 84% 60%, rgba(255, 255, 255, 0.12), transparent 62%);
+  background-size: 34rem 16rem;
+}
+
+.clouds-front::before,
+.clouds-front::after {
+  background-image:
+    radial-gradient(52% 36% at 20% 50%, rgba(255, 255, 255, 0.18), transparent 62%),
+    radial-gradient(46% 30% at 50% 58%, rgba(255, 255, 255, 0.15), transparent 66%),
+    radial-gradient(42% 28% at 82% 55%, rgba(255, 255, 255, 0.12), transparent 64%);
+  background-size: 42rem 18rem;
+}
+
+.clouds-back::before {
+  bottom: 16%;
+  animation-duration: var(--cloud-back-duration);
+}
+
+.clouds-back::after {
+  bottom: 24%;
+  animation-duration: calc(var(--cloud-back-duration) * 1.2);
+  animation-delay: -60s;
+  opacity: 0.28;
+}
+
+.clouds-front::before {
+  bottom: 6%;
+  animation-duration: var(--cloud-front-duration);
+  opacity: 0.26;
+}
+
+.clouds-front::after {
+  bottom: 12%;
+  animation-duration: calc(var(--cloud-front-duration) * 1.24);
+  animation-delay: -90s;
+  opacity: 0.18;
+}
+
+.mist {
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 90%, var(--haze-color), transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(255, 255, 255, 0.1), transparent 34%),
+    radial-gradient(circle at 80% 82%, rgba(255, 255, 255, 0.08), transparent 36%);
+  opacity: 0.25;
+  transition: opacity 1.2s linear, background 1.2s linear;
+}
+
+#effectsCanvas {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.clock-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: clamp(2rem, 4vw, 4rem);
+}
+
+.clock {
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, var(--clock-opacity));
+  text-shadow:
+    0 0 16px rgba(0, 0, 0, 0.16),
+    0 0 36px rgba(255, 255, 255, 0.06);
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(12%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clouds::before,
+  .clouds::after {
+    animation: none;
+  }
+
+  .sky-gradient,
+  .orb,
+  .mist {
+    transition: none;
+  }
+}

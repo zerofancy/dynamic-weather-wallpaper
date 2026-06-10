@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>时间天空动态壁纸</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="wallpaper" aria-label="动态天空壁纸">
+      <div class="sky-gradient" id="skyGradient"></div>
+      <div class="orb-layer">
+        <div class="orb sun-moon" id="sunMoon"></div>
+      </div>
+      <div class="clouds clouds-back" id="cloudsBack"></div>
+      <div class="clouds clouds-front" id="cloudsFront"></div>
+      <div class="mist" id="mistLayer"></div>
+      <canvas id="effectsCanvas"></canvas>
+      <div class="clock-wrap">
+        <div class="clock" id="clock" aria-live="polite">00:00</div>
+      </div>
+    </main>
+    <script src="./main.js"></script>
+  </body>
+</html>
